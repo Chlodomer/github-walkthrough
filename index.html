@@ -1,0 +1,2384 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GitHub: The Absolute Beginner's Walkthrough</title>
+  <meta name="description" content="An interactive, visual, and simple walkthrough of the GitHub website for absolute beginners. Learn Git concepts, explore the UI, and test your knowledge.">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  
+  <style>
+    /* --------------------------------------------------
+       DESIGN SYSTEM & THEME VARIABLES
+       -------------------------------------------------- */
+    :root[data-theme="dark"] {
+      --bg-primary: #0e0d0b;
+      --bg-secondary: #141311;
+      --bg-tertiary: #1c1a17;
+      --text-primary: #f5f4f0;
+      --text-secondary: #a3a099;
+      --text-muted: #5c5a54;
+      --border-color: #24221f;
+      --accent-color: #d4af37;
+      --accent-glow: rgba(212, 175, 55, 0.05);
+      --accent-purple: #c5a880;
+      --accent-purple-glow: rgba(197, 168, 128, 0.05);
+      --success-color: #a7c957;
+      --success-hover: #98b44a;
+      --success-bg: rgba(167, 201, 87, 0.06);
+      --danger-color: #f3a683;
+      --danger-bg: rgba(243, 166, 131, 0.06);
+      --warning-color: #e29578;
+      --warning-bg: rgba(226, 149, 120, 0.04);
+      --card-shadow: 0 16px 48px rgba(0, 0, 0, 0.5);
+      --sidebar-width: 280px;
+      --transition-speed: 0.35s;
+    }
+
+    :root[data-theme="light"] {
+      --bg-primary: #fdfcf7;
+      --bg-secondary: #f6f5ee;
+      --bg-tertiary: #ebeae1;
+      --text-primary: #2b2824;
+      --text-secondary: #6e6a62;
+      --text-muted: #a39f96;
+      --border-color: #e5e3d7;
+      --accent-color: #bfa15f;
+      --accent-glow: rgba(191, 161, 95, 0.05);
+      --accent-purple: #8e7355;
+      --accent-purple-glow: rgba(142, 115, 85, 0.05);
+      --success-color: #606c38;
+      --success-hover: #505c2e;
+      --success-bg: rgba(96, 108, 56, 0.06);
+      --danger-color: #bc6c25;
+      --danger-bg: rgba(188, 108, 37, 0.06);
+      --warning-color: #dda15e;
+      --warning-bg: rgba(221, 161, 94, 0.04);
+      --card-shadow: 0 16px 48px rgba(43, 40, 36, 0.04);
+      --sidebar-width: 280px;
+      --transition-speed: 0.35s;
+    }
+
+    /* Reset & Base Styles */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+      transition: background-color var(--transition-speed), color var(--transition-speed);
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Lora', Georgia, serif;
+      font-weight: 600;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 10px;
+      height: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-primary);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--bg-tertiary);
+      border-radius: 5px;
+      border: 2px solid var(--bg-primary);
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--text-muted);
+    }
+
+    /* --------------------------------------------------
+       LAYOUT
+       -------------------------------------------------- */
+    .app-container {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Sidebar Navigation */
+    .sidebar {
+      width: var(--sidebar-width);
+      background-color: var(--bg-secondary);
+      border-right: 1px solid var(--border-color);
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      padding: 2rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      z-index: 100;
+      transition: background-color var(--transition-speed), border-color var(--transition-speed);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      margin-bottom: 2.5rem;
+    }
+
+    .brand-logo {
+      width: 36px;
+      height: 36px;
+      fill: var(--text-primary);
+    }
+
+    .brand-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      background: linear-gradient(135deg, var(--text-primary) 30%, var(--accent-color));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nav-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .nav-item a {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: all var(--transition-speed) ease;
+    }
+
+    .nav-item a:hover {
+      background-color: var(--bg-tertiary);
+      color: var(--text-primary);
+    }
+
+    .nav-item.active a {
+      background-color: var(--accent-glow);
+      color: var(--accent-color);
+      font-weight: 600;
+      position: relative;
+    }
+
+    .nav-item.active a::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 25%;
+      bottom: 25%;
+      width: 3px;
+      background-color: var(--accent-color);
+      border-radius: 0 4px 4px 0;
+    }
+
+    .nav-icon {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+    }
+
+    /* Theme Toggle */
+    .theme-toggle-container {
+      margin-top: auto;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .theme-btn {
+      width: 100%;
+      padding: 0.75rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-tertiary);
+      color: var(--text-primary);
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      font-size: 0.9rem;
+      transition: all 0.2s ease;
+    }
+
+    .theme-btn:hover {
+      background-color: var(--border-color);
+    }
+
+    /* Main Content Area */
+    .main-content {
+      margin-left: var(--sidebar-width);
+      flex: 1;
+      padding: 3rem;
+      max-width: 1100px;
+      margin-right: auto;
+    }
+
+    section {
+      padding: 3.5rem 0;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+    }
+
+    .section-title {
+      font-size: 2.25rem;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .section-desc {
+      color: var(--text-secondary);
+      font-size: 1.1rem;
+      margin-bottom: 2rem;
+      max-width: 800px;
+    }
+
+    /* Grid Layouts */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2rem;
+    }
+
+    /* --------------------------------------------------
+       COMPONENTS & SECTIONS
+       -------------------------------------------------- */
+
+    /* Custom Cards */
+    .card {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 2rem;
+      box-shadow: var(--card-shadow);
+      transition: transform var(--transition-speed) ease, border-color var(--transition-speed) ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent-color);
+    }
+
+    /* Badge */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.2rem 0.6rem;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+    }
+    .badge-blue {
+      background-color: var(--accent-glow);
+      color: var(--accent-color);
+      border: 1px solid var(--border-color);
+    }
+    .badge-purple {
+      background-color: var(--accent-purple-glow);
+      color: var(--accent-purple);
+      border: 1px solid var(--border-color);
+    }
+
+    /* 1. HERO SECTION */
+    .hero {
+      position: relative;
+      padding: 4rem 0;
+      background: radial-gradient(circle at top right, var(--accent-glow), transparent 60%);
+    }
+
+    .hero-title {
+      font-size: 3.5rem;
+      line-height: 1.15;
+      margin-bottom: 1.5rem;
+      letter-spacing: -1.5px;
+    }
+
+    .hero-title span {
+      background: linear-gradient(135deg, var(--accent-color) 0%, var(--accent-purple) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: 1.25rem;
+      color: var(--text-secondary);
+      margin-bottom: 2.5rem;
+      max-width: 650px;
+    }
+
+    .hero-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.75rem 1.5rem;
+      border-radius: 6px;
+      background-color: var(--accent-color);
+      color: var(--bg-primary);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: 1px solid var(--accent-color);
+      transition: all var(--transition-speed) cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .hero-btn:hover {
+      background-color: transparent;
+      color: var(--accent-color);
+      transform: translateY(-2px);
+    }
+
+    /* Intro Analogy Splitting */
+    .analogy-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .comparison-card {
+      padding: 2rem;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+    }
+
+    .comparison-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 1.25rem;
+      margin-bottom: 1rem;
+      font-weight: 600;
+    }
+
+    .comparison-header svg {
+      width: 24px;
+      height: 24px;
+      fill: var(--accent-color);
+    }
+
+    /* 2. GLOSSARY SECTION */
+    .dictionary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .glossary-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      height: 18rem;
+      perspective: 1000px; /* For card flip effect */
+    }
+
+    .card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+      transform-style: preserve-3d;
+      cursor: pointer;
+    }
+
+    .glossary-card:hover .card-inner, 
+    .glossary-card.flipped .card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .card-face {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: 12px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid var(--border-color);
+      overflow: hidden; /* Prevent text elements from bleeding outside the border */
+    }
+
+    .card-front {
+      background-color: var(--bg-secondary);
+      transform: translateZ(1px);
+    }
+
+    .card-back {
+      background-color: var(--bg-tertiary);
+      transform: rotateY(180deg) translateZ(1px);
+      border-color: var(--accent-purple);
+    }
+
+    .card-front h3 {
+      font-size: 1.4rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--accent-color);
+    }
+
+    .card-front .definition-preview {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+    }
+
+    .card-front .flip-hint {
+      align-self: flex-end;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .card-back h4 {
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--accent-purple);
+      margin-bottom: 0.25rem;
+    }
+
+    .analogy-title {
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 0.5rem;
+      font-size: 1.05rem;
+    }
+
+    .analogy-text {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      flex-grow: 1;
+    }
+
+    .card-back .when-use {
+      margin-top: 0.75rem;
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border-color);
+      padding-top: 0.5rem;
+      color: var(--text-primary);
+    }
+
+    /* 3. STEPPER SECTION */
+    .stepper-container {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--card-shadow);
+      margin-top: 2rem;
+    }
+
+    .stepper-header {
+      display: flex;
+      border-bottom: 1px solid var(--border-color);
+      background-color: rgba(22, 27, 34, 0.5);
+      overflow-x: auto;
+    }
+
+    .step-btn {
+      flex: 1;
+      padding: 1.25rem 1rem;
+      border: none;
+      background: none;
+      color: var(--text-secondary);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      border-bottom: 2px solid transparent;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .step-btn:hover {
+      background-color: var(--bg-tertiary);
+      color: var(--text-primary);
+    }
+
+    .step-btn.active {
+      color: var(--accent-color);
+      border-bottom-color: var(--accent-color);
+      background-color: var(--bg-primary);
+    }
+
+    .step-btn .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background-color: var(--border-color);
+      color: var(--text-secondary);
+      font-size: 0.75rem;
+      font-weight: 700;
+      transition: all 0.2s ease;
+    }
+
+    .step-btn.active .step-num {
+      background-color: var(--accent-color);
+      color: var(--bg-primary);
+    }
+
+    .stepper-body {
+      padding: 2.5rem;
+    }
+
+    .step-content {
+      display: none;
+      animation: fadeIn 0.4s ease forwards;
+    }
+
+    .step-content.active {
+      display: grid;
+      grid-template-columns: 4fr 5fr;
+      gap: 2.5rem;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .step-info h3 {
+      font-size: 1.75rem;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .step-info p {
+      color: var(--text-secondary);
+      font-size: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .step-instructions {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .step-instructions li {
+      position: relative;
+      padding-left: 1.75rem;
+      font-size: 0.95rem;
+      color: var(--text-primary);
+    }
+
+    .step-instructions li::before {
+      content: "→";
+      position: absolute;
+      left: 0;
+      color: var(--accent-purple);
+      font-weight: 700;
+    }
+
+    /* Interactive CSS UI Mockup Box */
+    .step-mockup {
+      background-color: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.4);
+      min-height: 320px;
+      justify-content: center;
+    }
+
+    /* Mockup Elements */
+    .m-header {
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 0.75rem;
+      margin-bottom: 1rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .m-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background-color: var(--border-color);
+      margin-right: 4px;
+    }
+
+    .m-input-group {
+      margin-bottom: 1.25rem;
+    }
+
+    .m-label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 0.5rem;
+    }
+
+    .m-input {
+      width: 100%;
+      padding: 0.6rem 0.8rem;
+      border-radius: 6px;
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-secondary);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .m-input:focus {
+      border-color: var(--accent-color);
+    }
+
+    .m-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.6rem 1.25rem;
+      border-radius: 6px;
+      border: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    .m-btn-green {
+      background-color: var(--success-color);
+      color: #ffffff;
+    }
+
+    .m-btn-green:hover {
+      background-color: var(--success-hover);
+    }
+
+    .m-btn-outline {
+      background-color: var(--bg-tertiary);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+    }
+
+    .m-btn-outline:hover {
+      background-color: var(--border-color);
+    }
+
+    .m-branch-dropdown {
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-secondary);
+      border-radius: 6px;
+      padding: 0.5rem;
+      width: 240px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      animation: slideDown 0.2s ease;
+    }
+
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .m-branch-search {
+      width: 100%;
+      padding: 0.4rem;
+      border-radius: 4px;
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-size: 0.85rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .m-branch-item {
+      padding: 0.4rem 0.5rem;
+      font-size: 0.85rem;
+      border-radius: 4px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .m-branch-item:hover, .m-branch-item.create-action {
+      background-color: var(--accent-glow);
+      color: var(--accent-color);
+    }
+
+    .m-code-editor {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      overflow: hidden;
+      font-family: 'Fira Code', Courier, monospace;
+      font-size: 0.85rem;
+    }
+
+    .m-editor-title {
+      background-color: var(--bg-tertiary);
+      padding: 0.5rem 1rem;
+      border-bottom: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .m-editor-textarea {
+      width: 100%;
+      height: 120px;
+      border: none;
+      background: none;
+      padding: 1rem;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: inherit;
+      resize: none;
+      outline: none;
+    }
+
+    .m-alert {
+      padding: 0.75rem 1rem;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .m-alert-warning {
+      background-color: var(--warning-bg);
+      border: 1px solid var(--warning-color);
+      color: var(--text-primary);
+    }
+
+    .m-commit-card {
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      padding: 1rem;
+      background-color: var(--bg-secondary);
+    }
+
+    /* Stepper Navigation Buttons */
+    .stepper-nav {
+      display: flex;
+      justify-content: space-between;
+      padding: 1.5rem 2.5rem;
+      border-top: 1px solid var(--border-color);
+      background-color: rgba(22, 27, 34, 0.2);
+    }
+
+    /* 4. REPOSITORY UI EXPLORER */
+    .explorer-container {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 1.5rem;
+      position: relative;
+      overflow-x: auto;
+      box-shadow: var(--card-shadow);
+    }
+
+    /* Inner representation of GitHub repository interface */
+    .repo-ui {
+      min-width: 800px;
+      background-color: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      overflow: hidden;
+      font-size: 0.9rem;
+      position: relative;
+    }
+
+    .repo-ui-header {
+      padding: 1rem 1.5rem;
+      border-bottom: 1px solid var(--border-color);
+      background-color: var(--bg-secondary);
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      position: relative;
+    }
+
+    .repo-ui-title-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .repo-path {
+      font-size: 1.25rem;
+      font-weight: 500;
+      color: var(--accent-color);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .repo-path a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .repo-path span.divider {
+      color: var(--text-secondary);
+    }
+
+    .repo-path strong {
+      font-weight: 700;
+    }
+
+    .repo-actions {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .repo-tab-bar {
+      display: flex;
+      gap: 0.5rem;
+      border-bottom: 1px solid transparent;
+      margin-bottom: -13px; /* Align to the header border */
+      margin-top: 0.5rem;
+    }
+
+    .repo-tab {
+      padding: 0.5rem 0.75rem;
+      color: var(--text-secondary);
+      border-bottom: 2px solid transparent;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-weight: 500;
+      font-size: 0.85rem;
+    }
+
+    .repo-tab.active {
+      color: var(--text-primary);
+      border-bottom-color: #f78166; /* GitHub active orange border */
+      font-weight: 600;
+    }
+
+    .repo-tab svg {
+      width: 16px;
+      height: 16px;
+      fill: currentColor;
+    }
+
+    .repo-ui-body {
+      padding: 1.5rem;
+    }
+
+    .repo-action-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    .branch-selector-button {
+      padding: 0.4rem 0.75rem;
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-secondary);
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      cursor: pointer;
+    }
+
+    .branch-selector-button svg {
+      width: 15px;
+      height: 15px;
+      fill: var(--text-secondary);
+    }
+
+    .repo-files-container {
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      overflow: hidden;
+      margin-bottom: 1.5rem;
+    }
+
+    .repo-files-header {
+      background-color: var(--bg-secondary);
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid var(--border-color);
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .repo-file-row {
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      font-size: 0.85rem;
+      transition: background-color 0.15s;
+    }
+
+    .repo-file-row:hover {
+      background-color: var(--bg-secondary);
+    }
+
+    .repo-file-row:last-child {
+      border-bottom: none;
+    }
+
+    .file-name-cell {
+      flex: 3;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .file-name-cell svg {
+      width: 16px;
+      height: 16px;
+      fill: var(--text-secondary);
+    }
+
+    .file-commit-cell {
+      flex: 5;
+      color: var(--text-secondary);
+    }
+
+    .file-age-cell {
+      flex: 2;
+      color: var(--text-muted);
+      text-align: right;
+    }
+
+    .readme-container {
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .readme-header {
+      background-color: var(--bg-secondary);
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid var(--border-color);
+      font-weight: 600;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .readme-header svg {
+      width: 14px;
+      height: 14px;
+      fill: var(--text-secondary);
+    }
+
+    .readme-content {
+      padding: 2rem;
+      background-color: var(--bg-primary);
+    }
+
+    .readme-content h1 {
+      font-size: 1.75rem;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .readme-content p {
+      color: var(--text-secondary);
+      margin-bottom: 1rem;
+    }
+
+    /* Hotspot Styling */
+    .hotspot {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background-color: var(--accent-purple);
+      border-radius: 50%;
+      cursor: pointer;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 0 0 rgba(188, 140, 255, 0.7);
+      animation: pulse 1.8s infinite;
+      transition: transform 0.2s;
+    }
+
+    .hotspot:hover {
+      transform: scale(1.25);
+      background-color: var(--accent-color);
+      box-shadow: 0 0 0 0 rgba(88, 166, 255, 0.7);
+    }
+
+    .hotspot::after {
+      content: "";
+      width: 8px;
+      height: 8px;
+      background-color: #ffffff;
+      border-radius: 50%;
+    }
+
+    @keyframes pulse {
+      0% {
+        box-shadow: 0 0 0 0 rgba(188, 140, 255, 0.7);
+      }
+      70% {
+        box-shadow: 0 0 0 10px rgba(188, 140, 255, 0);
+      }
+      100% {
+        box-shadow: 0 0 0 0 rgba(188, 140, 255, 0);
+      }
+    }
+
+    /* Hotspot positions on the repo mockup */
+    #hs-repo-name { top: 22px; left: 180px; }
+    #hs-tab-bar { top: 58px; left: 240px; }
+    #hs-branch-selector { top: 120px; left: 60px; }
+    #hs-code-button { top: 120px; left: 740px; }
+    #hs-file-list { top: 210px; left: 300px; }
+    #hs-readme { top: 380px; left: 400px; }
+
+    /* Interactive Explanation Overlay */
+    .explorer-info-card {
+      margin-top: 1.5rem;
+      background-color: var(--accent-purple-glow);
+      border: 1px solid var(--accent-purple);
+      border-radius: 8px;
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .explorer-info-card svg {
+      width: 24px;
+      height: 24px;
+      fill: var(--accent-purple);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .explorer-info-title {
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.25rem;
+      font-size: 1.05rem;
+    }
+
+    .explorer-info-text {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+    }
+
+    /* 5. QUIZ SECTION */
+    .quiz-container {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 2.5rem;
+      box-shadow: var(--card-shadow);
+      max-width: 750px;
+      margin: 0 auto;
+    }
+
+    .quiz-progress {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .progress-bar-bg {
+      height: 6px;
+      background-color: var(--bg-tertiary);
+      border-radius: 3px;
+      flex-grow: 1;
+      margin: 0 1rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background-color: var(--accent-color);
+      width: 25%;
+      border-radius: 3px;
+      transition: width 0.3s ease;
+    }
+
+    .quiz-question {
+      font-size: 1.35rem;
+      margin-bottom: 1.5rem;
+      line-height: 1.4;
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .quiz-option {
+      padding: 1rem 1.25rem;
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      border-radius: 6px;
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: all 0.2s ease;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .quiz-option:hover {
+      border-color: var(--accent-color);
+      background-color: var(--bg-tertiary);
+    }
+
+    .quiz-option.correct {
+      border-color: var(--success-color);
+      background-color: var(--success-bg);
+      color: var(--text-primary);
+    }
+
+    .quiz-option.incorrect {
+      border-color: var(--danger-color);
+      background-color: var(--danger-bg);
+      color: var(--text-primary);
+    }
+
+    .quiz-option.disabled {
+      pointer-events: none;
+      opacity: 0.75;
+    }
+
+    .quiz-feedback {
+      padding: 1rem 1.25rem;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      margin-bottom: 1.5rem;
+      display: none;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .quiz-feedback.show {
+      display: block;
+    }
+
+    .quiz-feedback-correct {
+      background-color: var(--success-bg);
+      border: 1px solid var(--success-color);
+    }
+
+    .quiz-feedback-incorrect {
+      background-color: var(--danger-bg);
+      border: 1px solid var(--danger-color);
+    }
+
+    .quiz-btn {
+      display: none;
+      justify-content: center;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.5rem;
+      border: none;
+      border-radius: 8px;
+      background-color: var(--accent-color);
+      color: var(--bg-primary);
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: background-color 0.2s;
+      margin-left: auto;
+    }
+
+    .quiz-btn:hover {
+      filter: brightness(1.1);
+    }
+
+    .quiz-score-screen {
+      display: none;
+      text-align: center;
+      animation: fadeIn 0.5s ease forwards;
+    }
+
+    .quiz-score-screen h3 {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    .quiz-badge {
+      display: inline-block;
+      margin: 1.5rem 0;
+      padding: 1rem 2rem;
+      border-radius: 50px;
+      font-size: 1.5rem;
+      font-weight: 800;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .quiz-badge-gold {
+      background: linear-gradient(135deg, #ffd700, #ffa500);
+      color: #000000;
+    }
+    
+    .quiz-badge-silver {
+      background: linear-gradient(135deg, #c0c0c0, #808080);
+      color: #ffffff;
+    }
+
+    .quiz-badge-bronze {
+      background: linear-gradient(135deg, #cd7f32, #8b4513);
+      color: #ffffff;
+    }
+
+    .quiz-score-num {
+      font-size: 3.5rem;
+      font-weight: 800;
+      margin-bottom: 1rem;
+      color: var(--accent-color);
+    }
+
+    /* Floating particles check effect */
+    .success-particle {
+      position: absolute;
+      pointer-events: none;
+      width: 8px;
+      height: 8px;
+      background-color: var(--accent-purple);
+      border-radius: 50%;
+      animation: particleOutward 0.6s cubic-bezier(0.1, 0.8, 0.3, 1) forwards;
+    }
+
+    @keyframes particleOutward {
+      0% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+      }
+      100% {
+        transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0);
+        opacity: 0;
+      }
+    }
+
+    /* 6. RESPONSIVE DESIGN */
+    @media (max-width: 1024px) {
+      .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+        padding: 1.5rem;
+      }
+
+      .sidebar .brand {
+        margin-bottom: 1.5rem;
+      }
+
+      .nav-list {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 0.25rem;
+      }
+
+      .nav-item a {
+        padding: 0.5rem 0.75rem;
+        font-size: 0.85rem;
+      }
+
+      .theme-toggle-container {
+        margin-top: 1rem;
+        padding-top: 1rem;
+        border-top: none;
+      }
+
+      .main-content {
+        margin-left: 0;
+        padding: 1.5rem;
+        max-width: 100%;
+      }
+
+      .grid-2, .analogy-container {
+        grid-template-columns: 1fr;
+      }
+
+      .step-content.active {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-container">
+    
+    <!-- SIDEBAR NAVIGATION -->
+    <nav class="sidebar" aria-label="Main Navigation">
+      <div>
+        <a href="#" class="brand" aria-label="GitHub Beginner's Walkthrough Homepage">
+          <svg class="brand-logo" viewBox="0 0 16 16" version="1.1" aria-hidden="true">
+            <path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.35 2.69 1.15 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"></path>
+          </svg>
+          <span class="brand-title">GitStart</span>
+        </a>
+        <ul class="nav-list">
+          <li class="nav-item active" id="nav-hero">
+            <a href="#welcome">
+              <svg class="nav-icon" viewBox="0 0 16 16"><path d="M10.561 8.073a.75.75 0 1 1-1.122-.996l3-3.375a.75.75 0 0 1 1.122.996l-3 3.375Zm-5.122-.996a.75.75 0 1 0-1.122.996l3 3.375a.75.75 0 0 0 1.122-.996l-3-3.375Z"></path><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13Z"></path></svg>
+              Welcome
+            </a>
+          </li>
+          <li class="nav-item" id="nav-concepts">
+            <a href="#concepts">
+              <svg class="nav-icon" viewBox="0 0 16 16"><path d="M1 2.75C1 1.784 1.784 1 2.75 1h10.5c.966 0 1.75.784 1.75 1.75v10.5A1.75 1.75 0 0 1 13.25 15H2.75A1.75 1.75 0 0 1 1 13.25Zm1.75-.25a.25.25 0 0 0-.25.25v10.5c0 .138.112.25.25.25h10.5a.25.25 0 0 0 .25-.25V2.75a.25.25 0 0 0-.25-.25Z"></path><path d="M11 5H5v1.5h6V5Zm0 3H5v1.5h6V8Zm-3 3H5v1.5h3V11Z"></path></svg>
+              Core Concepts
+            </a>
+          </li>
+          <li class="nav-item" id="nav-glossary">
+            <a href="#glossary">
+              <svg class="nav-icon" viewBox="0 0 16 16"><path d="M3.5 0a.5.5 0 0 1 .5.5V1h8V.5a.5.5 0 0 1 1 0V1h1a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2h1V.5a.5.5 0 0 1 .5-.5ZM2 2a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V3a1 1 0 0 0-1-1H2Z"></path><path d="M2.5 4h11a.5.5 0 0 1 0 1h-11a.5.5 0 0 1 0-1Zm0 3h11a.5.5 0 0 1 0 1h-11a.5.5 0 0 1 0-1Zm0 3h8a.5.5 0 0 1 0 1h-8a.5.5 0 0 1 0-1Z"></path></svg>
+              Dictionary
+            </a>
+          </li>
+          <li class="nav-item" id="nav-stepper">
+            <a href="#tutorial">
+              <svg class="nav-icon" viewBox="0 0 16 16"><path d="M8.5 2.75a.75.75 0 0 0-1.5 0V7H2.75a.75.75 0 0 0 0 1.5H7v4.25a.75.75 0 0 0 1.5 0V8.5h4.25a.75.75 0 0 0 0-1.5H8.5V2.75Z"></path></svg>
+              Step-by-Step UI
+            </a>
+          </li>
+          <li class="nav-item" id="nav-explorer">
+            <a href="#explorer">
+              <svg class="nav-icon" viewBox="0 0 16 16"><path d="M1.5 1.75v12.5c0 .138.112.25.25.25h12.5a.25.25 0 0 0 .25-.25V1.75a.25.25 0 0 0-.25-.25H1.75a.25.25 0 0 0-.25.25ZM0 1.75C0 .784.784 0 1.75 0h12.5C15.216 0 16 .784 16 1.75v12.5A1.75 1.75 0 0 1 14.25 16H1.75A1.75 1.75 0 0 1 0 14.25Zm8.5 4.5a.75.75 0 0 0-1.5 0v3.5a.75.75 0 0 0 1.5 0v-3.5Z"></path><path d="M6.5 5.5a1 1 0 1 1-2 0 1 1 0 0 1 2 0Zm5 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0Zm-5 5a1 1 0 1 1-2 0 1 1 0 0 1 2 0Zm5 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path></svg>
+              UI Explorer
+            </a>
+          </li>
+          <li class="nav-item" id="nav-quiz">
+            <a href="#quiz">
+              <svg class="nav-icon" viewBox="0 0 16 16"><path d="M8 1.75a6.25 6.25 0 1 1 0 12.5 6.25 6.25 0 0 1 0-12.5ZM1.25 8a6.75 6.75 0 1 0 13.5 0 6.75 6.75 0 0 0-13.5 0Z"></path><path d="m6.25 11 3.25-3.25L11 9.25 7.75 12.5l-1.5-1.5Z"></path></svg>
+              Quiz Check
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Theme Switcher -->
+      <div class="theme-toggle-container">
+        <button class="theme-btn" id="theme-toggle-btn" aria-label="Toggle light or dark interface theme">
+          <svg class="nav-icon" id="theme-icon" viewBox="0 0 16 16"><path d="M8 12a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm0-1.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Zm0-9.25a.75.75 0 0 1 .75.75v1.25a.75.75 0 0 1-1.5 0V2a.75.75 0 0 1 .75-.75Zm0 10.5a.75.75 0 0 1 .75.75v1.25a.75.75 0 0 1-1.5 0v-1.25a.75.75 0 0 1 .75-.75ZM3.22 3.22a.75.75 0 0 1 1.06 0l.88.88a.75.75 0 0 1-1.06 1.06l-.88-.88a.75.75 0 0 1 0-1.06Zm8.84 8.84a.75.75 0 0 1 1.06 0l.88.88a.75.75 0 0 1-1.06 1.06l-.88-.88a.75.75 0 0 1 0-1.06ZM2 8a.75.75 0 0 1 .75-.75h1.25a.75.75 0 0 1 0 1.5H2.75A.75.75 0 0 1 2 8Zm10.5 0a.75.75 0 0 1 .75-.75h1.25a.75.75 0 0 1 0 1.5h-1.25a.75.75 0 0 1-.75-.75ZM4.1 11.9a.75.75 0 0 1 0 1.06l-.88.88a.75.75 0 1 1-1.06-1.06l.88-.88a.75.75 0 0 1 1.06 0Zm8.84-8.84a.75.75 0 0 1 0 1.06l-.88.88a.75.75 0 1 1-1.06-1.06l.88-.88a.75.75 0 0 1 1.06 0Z"></path></svg>
+          <span id="theme-text">Light Mode</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+      
+      <!-- HERO / WELCOME -->
+      <section id="welcome" class="hero">
+        <h1 class="hero-title">Start Your Journey on <span>GitHub</span></h1>
+        <p class="hero-subtitle">
+          An interactive, code-free guide to learning what GitHub is, how to navigate its interface, and how to make your very first contribution directly in your web browser.
+        </p>
+        <a href="#concepts" class="hero-btn">
+          Begin Walkthrough
+          <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor"><path d="M8.22 2.97a.75.75 0 0 1 1.06 0l4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.75.75 0 0 1-1.06-1.06L11.94 9H2.75a.75.75 0 0 1 0-1.5h9.19L8.22 4.03a.75.75 0 0 1 0-1.06Z"></path></svg>
+        </a>
+      </section>
+
+      <!-- CORE CONCEPTS -->
+      <section id="concepts">
+        <h2 class="section-title">
+          <svg width="32" height="32" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8z"></path><path d="M8 4a.75.75 0 0 1 .75.75v3.5a.75.75 0 0 1-1.5 0v-3.5A.75.75 0 0 1 8 4zm0 6a.75.75 0 1 1 0 1.5.75.75 0 0 1 0-1.5z"></path></svg>
+          What is GitHub?
+        </h2>
+        <p class="section-desc">
+          Before diving into the buttons, let's understand why millions of developers and creators use GitHub every single day.
+        </p>
+
+        <div class="analogy-container">
+          <div class="comparison-card card">
+            <div class="comparison-header">
+              <svg viewBox="0 0 16 16"><path d="M5.5 3.5a.5.5 0 0 1 .5-.5h8v1H6a.5.5 0 0 1-.5-.5zM3 3.5a1 1 0 1 1-2 0 1 1 0 0 1 2 0zm3 5h8v1H6v-1zm-3.5.5a1 1 0 1 1 2 0 1 1 0 0 1-2 0zm3.5 5h8v1H6v-1zm-3.5.5a1 1 0 1 1 2 0 1 1 0 0 1-2 0z"></path></svg>
+              <span>The Google Docs Analogy</span>
+            </div>
+            <p>
+              Imagine writing a group essay in a traditional text editor. If two people edit the document at the same time on their own computers, you end up with messy files like <code>essay_final_v2_edit.docx</code>.
+            </p>
+            <p style="margin-top: 1rem;">
+              <strong>Google Docs</strong> solved this by creating a single, shared document online that tracks every edit. 
+            </p>
+            <p style="margin-top: 1rem;">
+              <strong>GitHub</strong> is like Google Docs but designed specifically for code. It keeps a clean timeline of all changes, allows developers to work on parallel features without breaking the working code, and simplifies combining everyone's work back together.
+            </p>
+          </div>
+
+          <div class="comparison-card card">
+            <div class="comparison-header">
+              <svg viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"></path></svg>
+              <span>Git vs. GitHub</span>
+            </div>
+            <p>
+              These two terms sound similar, but they perform different jobs:
+            </p>
+            <ul style="margin-top: 1rem; list-style-position: inside; padding-left: 0.5rem; display: flex; flex-direction: column; gap: 0.5rem;">
+              <li>
+                <strong>Git (The Engine):</strong> A local software tool that runs on your computer. It records changes you make to your files over time. It's like the black-box tracker.
+              </li>
+              <li>
+                <strong>GitHub (The Cloud Dashboard):</strong> A website that hosts your Git files in the cloud. It provides a visual interface, project management boards, discussions, and tools to collaborate with others.
+              </li>
+            </ul>
+            <p style="margin-top: 1rem; color: var(--accent-purple); font-weight: 600;">
+              Key takeaway: You use Git to track your work, and you use GitHub to share it and collaborate.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- GLOSSARY / DICTIONARY -->
+      <section id="glossary">
+        <h2 class="section-title">
+          <svg width="32" height="32" viewBox="0 0 16 16" fill="currentColor"><path d="M5.75 7.5a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5ZM5 10.25a.75.75 0 0 1 .75-.75h4.5a.75.75 0 0 1 0 1.5h-4.5a.75.75 0 0 1-.75-.75Z"></path><path d="M2 1.75C2 .784 2.784 0 3.75 0h8.5C13.216 0 14 .784 14 1.75v12.5A1.75 1.75 0 0 1 12.25 16H3.75A1.75 1.75 0 0 1 2 14.25Zm1.75-.25a.25.25 0 0 0-.25.25v12.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25V1.75a.25.25 0 0 0-.25-.25Z"></path></svg>
+          The GitHub Dictionary
+        </h2>
+        <p class="section-desc">
+          Hover over or tap any card to reveal its real-world analogy and understand what these key terms mean in plain English.
+        </p>
+
+        <div class="dictionary-grid">
+          
+          <!-- REPOSITORY -->
+          <div class="glossary-card" onclick="this.classList.toggle('flipped')">
+            <div class="card-inner">
+              <div class="card-face card-front">
+                <h3>
+                  <svg width="20" height="20" fill="currentColor" viewBox="0 0 16 16"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 1 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 0 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 0 1 1-1h8z"></path></svg>
+                  Repository
+                </h3>
+                <p class="definition-preview">Often shortened to "Repo". It's the core folder containing all your project files.</p>
+                <div class="flip-hint">Click/Hover to flip ⟳</div>
+              </div>
+              <div class="card-face card-back">
+                <div>
+                  <h4>Analogy</h4>
+                  <div class="analogy-title">The Project Binder</div>
+                  <div class="analogy-text">Like a physical binder containing all text drafts, photos, and a log of who edited what.</div>
+                </div>
+                <div class="when-use"><strong>When to use:</strong> Every new project you start gets its own Repo.</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- COMMIT -->
+          <div class="glossary-card" onclick="this.classList.toggle('flipped')">
+            <div class="card-inner">
+              <div class="card-face card-front">
+                <h3>
+                  <svg width="20" height="20" fill="currentColor" viewBox="0 0 16 16"><path d="M11.5 8a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0Zm1.5 0c0-1.345-.742-2.518-1.826-3.125a.75.75 0 1 0-.748 1.3A2 2 0 1 0 8 8a2 2 0 1 0-1.426.625.75.75 0 1 0 .748 1.3A3.492 3.492 0 0 1 8 11.5c1.345 0 2.518-.742 3.125-1.826a.75.75 0 1 0-1.3-.748c-.287.49-.816.824-1.425.824a1.996 1.996 0 0 1-1.426-.625.75.75 0 1 0-.748-1.3A3.5 3.5 0 0 1 11.5 8Zm-6.574-.625.748-1.3A3.49 3.49 0 0 0 3.846 8c0 1.345.742 2.518 1.826 3.125a.75.75 0 1 0 .748-1.3A2 2 0 1 0 8 8a1.996 1.996 0 0 0-1.426-.625Z"></path></svg>
+                  Commit
+                </h3>
+                <p class="definition-preview">A saved snapshot of your files accompanied by a short note explaining the change.</p>
+                <div class="flip-hint">Click/Hover to flip ⟳</div>
+              </div>
+              <div class="card-face card-back">
+                <div>
+                  <h4>Analogy</h4>
+                  <div class="analogy-title">A Checklist Savepoint</div>
+                  <div class="analogy-text">Like a video game save checkpoint labeled "Finished Level 2" that you can return to if you fail.</div>
+                </div>
+                <div class="when-use"><strong>When to use:</strong> Every time you make progress (e.g., "Add contact form").</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- BRANCH -->
+          <div class="glossary-card" onclick="this.classList.toggle('flipped')">
+            <div class="card-inner">
+              <div class="card-face card-front">
+                <h3>
+                  <svg width="20" height="20" fill="currentColor" viewBox="0 0 16 16"><path d="M11.75 2.5a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm1.5 0a2.25 2.25 0 1 0-3.102 2.102c.007.247.012.433.012.523v1.25H6.28a2.253 2.253 0 0 0-1.892 1.02L2.73 9.77a.75.75 0 1 0 1.256.818l1.658-2.398A.75.75 0 0 1 6.28 7.75h3.882v1.648a2.25 2.25 0 1 0 1.5 0V5.125A2.25 2.25 0 0 0 13.25 2.5Zm-1.5 8a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0ZM3.5 12a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Z"></path></svg>
+                  Branch
+                </h3>
+                <p class="definition-preview">A copy/parallel path of code where you can work safely without breaking the main project.</p>
+                <div class="flip-hint">Click/Hover to flip ⟳</div>
+              </div>
+              <div class="card-face card-back">
+                <div>
+                  <h4>Analogy</h4>
+                  <div class="analogy-title">A Sandbox Copy</div>
+                  <div class="analogy-text">Duplicate a blueprint to draw edits in red ink. If it works, you keep it. If not, throw it away.</div>
+                </div>
+                <div class="when-use"><strong>When to use:</strong> Creating new features or trying experimental bug fixes.</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PULL REQUEST -->
+          <div class="glossary-card" onclick="this.classList.toggle('flipped')">
+            <div class="card-inner">
+              <div class="card-face card-front">
+                <h3>
+                  <svg width="20" height="20" fill="currentColor" viewBox="0 0 16 16"><path d="M5 3.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm0 2.122a2.25 2.25 0 1 0-1.5 0v5.256a2.251 2.251 0 1 0 1.5 0V5.372Zm-1.5 7.128a.75.75 0 1 1 1.5 0 .75.75 0 0 1-1.5 0Zm9-9a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm0 2.122a2.25 2.25 0 1 0-1.5 0V8.75a.75.75 0 0 0 .75.75h1.75a2.25 2.25 0 0 1 2.25 2.25v.75a.75.75 0 0 0 1.5 0v-.75a3.75 3.75 0 0 0-3.75-3.75H12.5V5.372Zm0 7.128a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z"></path></svg>
+                  Pull Request (PR)
+                </h3>
+                <p class="definition-preview">Asking your team to review your branch changes and merge them into the main code.</p>
+                <div class="flip-hint">Click/Hover to flip ⟳</div>
+              </div>
+              <div class="card-face card-back">
+                <div>
+                  <h4>Analogy</h4>
+                  <div class="analogy-title">The Suggestion Edit</div>
+                  <div class="analogy-text">Like proposing a paragraph change in Google Docs where others must approve it first.</div>
+                </div>
+                <div class="when-use"><strong>When to use:</strong> When your work is done on your branch and ready to add to the core project.</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ISSUE -->
+          <div class="glossary-card" onclick="this.classList.toggle('flipped')">
+            <div class="card-inner">
+              <div class="card-face card-front">
+                <h3>
+                  <svg width="20" height="20" fill="currentColor" viewBox="0 0 16 16"><path d="M8 9.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Z"></path><path d="M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0ZM1.5 8a6.5 6.5 0 1 0 13 0 6.5 6.5 0 0 0-13 0Z"></path></svg>
+                  Issue
+                </h3>
+                <p class="definition-preview">A public forum post inside a repository used to report bugs, suggest tasks, or ask questions.</p>
+                <div class="flip-hint">Click/Hover to flip ⟳</div>
+              </div>
+              <div class="card-face card-back">
+                <div>
+                  <h4>Analogy</h4>
+                  <div class="analogy-title">The Sticky Note Board</div>
+                  <div class="analogy-text">A shared whiteboard where team members stick notes saying "Fix leaky faucet" or "Suggest new paint".</div>
+                </div>
+                <div class="when-use"><strong>When to use:</strong> Reporting problems or planning what tasks need to be completed.</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- FORK -->
+          <div class="glossary-card" onclick="this.classList.toggle('flipped')">
+            <div class="card-inner">
+              <div class="card-face card-front">
+                <h3>
+                  <svg width="20" height="20" fill="currentColor" viewBox="0 0 16 16"><path d="M5 3.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm0 2.122a2.25 2.25 0 1 0-1.5 0v.878A2.25 2.25 0 0 0 5.75 8.5h4.5A2.25 2.25 0 0 0 12.5 6.25v-.878a2.251 2.251 0 1 0-1.5 0v.878a.75.75 0 0 1-.75.75h-4.5A.75.75 0 0 1 5 6.25v-.878Zm6.5-2.122a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0ZM8 12a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm0 2.122a2.25 2.25 0 1 0-1.5 0v.878c0 .27-.22.49-.49.49H3.75a.75.75 0 0 0 0 1.5h2.26a1.99 1.99 0 0 0 1.49-.66L8.75 14.8l1.25 1.73a1.99 1.99 0 0 0 1.49.66h2.26a.75.75 0 0 0 0-1.5h-2.26a.49.49 0 0 1-.49-.49v-.878A2.25 2.25 0 0 0 8 12v2.122Z"></path></svg>
+                  Fork
+                </h3>
+                <p class="definition-preview">Copying someone else's repository into your own GitHub account to customize it.</p>
+                <div class="flip-hint">Click/Hover to flip ⟳</div>
+              </div>
+              <div class="card-face card-back">
+                <div>
+                  <h4>Analogy</h4>
+                  <div class="analogy-title">The Photocopy</div>
+                  <div class="analogy-text">Photocopying a cookbook to make personal annotations and customize recipes in your kitchen.</div>
+                </div>
+                <div class="when-use"><strong>When to use:</strong> When you want to build on top of an open-source project.</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- STEP-BY-STEP TUTORIAL (STEPPER) -->
+      <section id="tutorial">
+        <h2 class="section-title">
+          <svg width="32" height="32" viewBox="0 0 16 16" fill="currentColor"><path d="M12.5 13H1v1.5h11.5V13Zm.75-2H2.25v1.5h11V11Zm.75-2H3.5v1.5H14V9Zm.75-2H4.75v1.5h10V7ZM16 5H6v1.5h10V5ZM8 1a1 1 0 1 0 0 2v1h1V3a1 1 0 0 0-1-2Z"></path></svg>
+          Your First Mission
+        </h2>
+        <p class="section-desc">
+          Let's practice the complete GitHub workflow step-by-step. We will create a repository, propose an edit, and merge it, all using GitHub's website in our browser.
+        </p>
+
+        <div class="stepper-container">
+          <!-- Navigation Tabs -->
+          <div class="stepper-header" role="tablist">
+            <button class="step-btn active" role="tab" id="tab-step-1" aria-controls="step-content-1" onclick="showStep(1)">
+              <span class="step-num">1</span> Create Repo
+            </button>
+            <button class="step-btn" role="tab" id="tab-step-2" aria-controls="step-content-2" onclick="showStep(2)">
+              <span class="step-num">2</span> Make Branch
+            </button>
+            <button class="step-btn" role="tab" id="tab-step-3" aria-controls="step-content-3" onclick="showStep(3)">
+              <span class="step-num">3</span> Edit File
+            </button>
+            <button class="step-btn" role="tab" id="tab-step-4" aria-controls="step-content-4" onclick="showStep(4)">
+              <span class="step-num">4</span> Commit Save
+            </button>
+            <button class="step-btn" role="tab" id="tab-step-5" aria-controls="step-content-5" onclick="showStep(5)">
+              <span class="step-num">5</span> Propose PR
+            </button>
+            <button class="step-btn" role="tab" id="tab-step-6" aria-controls="step-content-6" onclick="showStep(6)">
+              <span class="step-num">6</span> Merge PR
+            </button>
+          </div>
+
+          <!-- Body Content -->
+          <div class="stepper-body">
+            
+            <!-- STEP 1: CREATE REPO -->
+            <div class="step-content active" id="step-content-1" role="tabpanel" aria-labelledby="tab-step-1">
+              <div class="step-info">
+                <h3><span class="badge badge-blue">Step 1</span> Create a Repository</h3>
+                <p>A repository (repo) is the home folder for your project on GitHub.</p>
+                <ul class="step-instructions">
+                  <li>Click the "+" button in the top right corner of GitHub.</li>
+                  <li>Select "New repository".</li>
+                  <li>Give your project a name (e.g., <code>hello-world</code>).</li>
+                  <li>Check "Add a README file" (this initializes the repo with a readable document).</li>
+                  <li>Click the green "Create repository" button.</li>
+                </ul>
+              </div>
+              <div class="step-mockup">
+                <div class="m-header">
+                  <span>Create a new repository</span>
+                  <div>
+                    <span class="m-dot"></span><span class="m-dot"></span><span class="m-dot"></span>
+                  </div>
+                </div>
+                <div class="m-input-group">
+                  <span class="m-label">Owner</span>
+                  <div style="font-weight:600; padding:0.4rem; border:1px solid var(--border-color); border-radius:6px; background-color: var(--bg-secondary);">your-username /</div>
+                </div>
+                <div class="m-input-group">
+                  <label class="m-label" for="mock-repo-name">Repository name *</label>
+                  <input type="text" id="mock-repo-name" class="m-input" value="hello-world" readonly>
+                </div>
+                <div class="m-input-group" style="display:flex; align-items:center; gap:0.5rem;">
+                  <input type="checkbox" id="mock-readme" checked disabled>
+                  <label class="m-label" style="margin-bottom:0; cursor:not-allowed;" for="mock-readme">Initialize this repository with a README</label>
+                </div>
+                <button class="m-btn m-btn-green" style="margin-top:0.5rem;" onclick="showStep(2)">Create repository</button>
+              </div>
+            </div>
+
+            <!-- STEP 2: MAKE BRANCH -->
+            <div class="step-content" id="step-content-2" role="tabpanel" aria-labelledby="tab-step-2">
+              <div class="step-info">
+                <h3><span class="badge badge-blue">Step 2</span> Create a Branch</h3>
+                <p>When making edits, you should never edit the active code (called <code>main</code>) directly. Creating a branch makes a safe copy.</p>
+                <ul class="step-instructions">
+                  <li>Click the branch selector dropdown menu (which default says <code>main</code>).</li>
+                  <li>Type a new name for your branch (e.g., <code>edit-readme</code>).</li>
+                  <li>Click "Create branch: edit-readme" in the dropdown list.</li>
+                </ul>
+              </div>
+              <div class="step-mockup" style="justify-content: flex-start;">
+                <div class="m-header">
+                  <span>Branch Selector</span>
+                </div>
+                <div class="m-label">Switch or Create Branch</div>
+                <div class="m-branch-dropdown">
+                  <input type="text" class="m-branch-search" value="edit-readme" readonly>
+                  <div class="m-branch-item create-action" onclick="showStep(3)">
+                    <svg width="14" height="14" fill="currentColor" viewBox="0 0 16 16"><path d="M11.75 2.5a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm1.5 0a2.25 2.25 0 1 0-3.102 2.102c.007.247.012.433.012.523v1.25H6.28a2.253 2.253 0 0 0-1.892 1.02L2.73 9.77a.75.75 0 1 0 1.256.818l1.658-2.398A.75.75 0 0 1 6.28 7.75h3.882v1.648a2.25 2.25 0 1 0 1.5 0V5.125A2.25 2.25 0 0 0 13.25 2.5Zm-1.5 8a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0ZM3.5 12a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Z"></path></svg>
+                    <div>Create branch: <strong>edit-readme</strong></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- STEP 3: EDIT FILE -->
+            <div class="step-content" id="step-content-3" role="tabpanel" aria-labelledby="tab-step-3">
+              <div class="step-info">
+                <h3><span class="badge badge-blue">Step 3</span> Edit a File</h3>
+                <p>Now that you are safely on your <code>edit-readme</code> branch, you can edit files without affecting the main website code.</p>
+                <ul class="step-instructions">
+                  <li>Click on the <code>README.md</code> file in the list.</li>
+                  <li>Click the pencil icon button (Edit this file) in the top-right corner.</li>
+                  <li>Add some text to the file describing your project.</li>
+                </ul>
+              </div>
+              <div class="step-mockup">
+                <div class="m-header">
+                  <span>Editing README.md</span>
+                  <span class="badge badge-purple" style="font-size:0.75rem;">edit-readme</span>
+                </div>
+                <div class="m-code-editor">
+                  <div class="m-editor-title">
+                    <svg width="12" height="12" fill="currentColor" viewBox="0 0 16 16"><path d="M9.5 0a.5.5 0 0 1 .5.5v5.086L14.854 2.85a.5.5 0 0 1 .793.4v10.5a.5.5 0 0 1-.793.4L10 10.414V15.5a.5.5 0 0 1-1 0V.5a.5.5 0 0 1 .5-.5z"></path></svg>
+                    README.md
+                  </div>
+                  <textarea class="m-editor-textarea" readonly># Hello World!
+
+This is my very first GitHub project! I am learning how to save commits and use branches.</textarea>
+                </div>
+                <button class="m-btn m-btn-green" style="margin-top:0.75rem; align-self: flex-end;" onclick="showStep(4)">Review changes</button>
+              </div>
+            </div>
+
+            <!-- STEP 4: COMMIT SAVE -->
+            <div class="step-content" id="step-content-4" role="tabpanel" aria-labelledby="tab-step-4">
+              <div class="step-info">
+                <h3><span class="badge badge-blue">Step 4</span> Commit Your Changes</h3>
+                <p>Committing is like saving. It takes a snapshot of your files and tags it with a short, helpful summary explaining what you changed.</p>
+                <ul class="step-instructions">
+                  <li>Click the green "Commit changes..." button in the top right.</li>
+                  <li>Write a short descriptive title (e.g., <code>Update README with introduction</code>).</li>
+                  <li>Ensure the radio button is set to commit directly to your branch.</li>
+                  <li>Click "Commit changes".</li>
+                </ul>
+              </div>
+              <div class="step-mockup">
+                <div class="m-header">
+                  <span>Commit changes</span>
+                </div>
+                <div class="m-commit-card">
+                  <div class="m-input-group">
+                    <label class="m-label" for="mock-commit-msg">Commit message</label>
+                    <input type="text" id="mock-commit-msg" class="m-input" value="Update README with introduction">
+                  </div>
+                  <div class="m-input-group" style="display:flex; align-items:center; gap:0.5rem; margin-bottom:0.75rem;">
+                    <input type="radio" checked disabled id="commit-target-branch">
+                    <label class="m-label" style="margin-bottom:0;" for="commit-target-branch">Commit directly to the <code style="background-color:var(--bg-tertiary); padding: 0.1rem 0.3rem; border-radius:3px;">edit-readme</code> branch.</label>
+                  </div>
+                  <div style="display:flex; justify-content:flex-end; gap:0.5rem; margin-top:1rem;">
+                    <button class="m-btn m-btn-outline" onclick="showStep(3)">Cancel</button>
+                    <button class="m-btn m-btn-green" onclick="showStep(5)">Commit changes</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- STEP 5: PROPOSE PR -->
+            <div class="step-content" id="step-content-5" role="tabpanel" aria-labelledby="tab-step-5">
+              <div class="step-info">
+                <h3><span class="badge badge-blue">Step 5</span> Propose a Pull Request</h3>
+                <p>A Pull Request (PR) proposes your branch's changes to the rest of the team for review.</p>
+                <ul class="step-instructions">
+                  <li>Go back to the repository's home tab.</li>
+                  <li>Look for the yellow comparison banner that appears automatically and click "Compare & pull request".</li>
+                  <li>Describe what you changed in the details form.</li>
+                  <li>Click the green "Create pull request" button.</li>
+                </ul>
+              </div>
+              <div class="step-mockup" style="justify-content: flex-start;">
+                <div class="m-header">
+                  <span>Compare & Propose changes</span>
+                </div>
+                <div class="m-alert m-alert-warning">
+                  <div>
+                    <strong>edit-readme</strong> had recent pushes less than a minute ago.
+                  </div>
+                  <button class="m-btn m-btn-green" style="font-size:0.8rem; padding:0.4rem 0.8rem;" onclick="showStep(6)">Compare & pull request</button>
+                </div>
+                <div style="border: 1px dashed var(--border-color); border-radius:6px; padding:1rem; text-align:center; color:var(--text-secondary); font-size:0.85rem;">
+                  GitHub will check if your changes conflict with the <code>main</code> branch automatically.
+                </div>
+              </div>
+            </div>
+
+            <!-- STEP 6: MERGE PR -->
+            <div class="step-content" id="step-content-6" role="tabpanel" aria-labelledby="tab-step-6">
+              <div class="step-info">
+                <h3><span class="badge badge-blue">Step 6</span> Merge the Pull Request</h3>
+                <p>Merging takes all your changes from your temporary branch and locks them into the main product codebase.</p>
+                <ul class="step-instructions">
+                  <li>Review the changes on the PR board.</li>
+                  <li>If everything looks good, click the big green "Merge pull request" button.</li>
+                  <li>Click "Confirm merge".</li>
+                  <li>Your changes are now part of the main branch! You can safely delete your branch.</li>
+                </ul>
+              </div>
+              <div class="step-mockup">
+                <div class="m-header">
+                  <span>Pull Request #1: Update README</span>
+                  <span class="badge badge-purple" style="font-size:0.75rem;">Open</span>
+                </div>
+                <div style="background-color: var(--success-bg); border: 1px solid var(--success-color); padding:1rem; border-radius:8px; display:flex; flex-direction:column; gap:0.75rem;">
+                  <div style="display:flex; align-items:center; gap:0.5rem;">
+                    <svg width="20" height="20" fill="var(--success-color)" viewBox="0 0 16 16"><path d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.75.75 0 0 1 1.06-1.06L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z"></path></svg>
+                    <strong>This branch has no conflicts with the base branch</strong>
+                  </div>
+                  <button class="m-btn m-btn-green" onclick="completeStepper()">Merge pull request</button>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Stepper Navigation Footer -->
+          <div class="stepper-nav">
+            <button class="m-btn m-btn-outline" id="stepper-prev-btn" onclick="prevStep()">
+              ← Previous Step
+            </button>
+            <button class="m-btn m-btn-green" id="stepper-next-btn" onclick="nextStep()">
+              Next Step →
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- INTERACTIVE UI EXPLORER MAP -->
+      <section id="explorer">
+        <h2 class="section-title">
+          <svg width="32" height="32" viewBox="0 0 16 16" fill="currentColor"><path d="M12.75 1.5a.75.75 0 0 0 0 1.5h1.19L11 5.94 8.78 3.72a.75.75 0 0 0-1.06 0L2.22 9.22a.75.75 0 1 0 1.06 1.06L8 5.56l2.22 2.22a.75.75 0 0 0 1.06 0l3.22-3.22v1.19a.75.75 0 0 0 1.5 0v-3.5a.75.75 0 0 0-.75-.75h-3.5ZM3.75 12h8.5a.75.75 0 0 1 0 1.5h-8.5a.75.75 0 0 1 0-1.5Z"></path></svg>
+          Repository UI Explorer
+        </h2>
+        <p class="section-desc">
+          Click the purple pulsing hotspots to explore what each element of the standard GitHub repository page is used for.
+        </p>
+
+        <div class="explorer-container">
+          <div class="repo-ui">
+            
+            <!-- Hotspots placement overlay -->
+            <div class="hotspot" id="hs-repo-name" onclick="showExplorerInfo('repo-name')" title="Repository Name" aria-label="Explore Repository Name"></div>
+            <div class="hotspot" id="hs-tab-bar" onclick="showExplorerInfo('tab-bar')" title="Feature Tabs" aria-label="Explore Feature Tabs"></div>
+            <div class="hotspot" id="hs-branch-selector" onclick="showExplorerInfo('branch-selector')" title="Branch Selector" aria-label="Explore Branch Selector"></div>
+            <div class="hotspot" id="hs-code-button" onclick="showExplorerInfo('code-button')" title="Clone & Download Button" aria-label="Explore Code Button"></div>
+            <div class="hotspot" id="hs-file-list" onclick="showExplorerInfo('file-list')" title="File Explorer" aria-label="Explore File Explorer"></div>
+            <div class="hotspot" id="hs-readme" onclick="showExplorerInfo('readme')" title="README Documentation" aria-label="Explore README"></div>
+
+            <!-- Repo Mockup Interface -->
+            <div class="repo-ui-header">
+              <div class="repo-ui-title-bar">
+                <div class="repo-path">
+                  <svg width="18" height="18" fill="var(--text-secondary)" viewBox="0 0 16 16"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 1 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 0 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 0 1 1-1h8z"></path></svg>
+                  <a href="#">octocat</a>
+                  <span class="divider">/</span>
+                  <a href="#"><strong>sponsor-repo</strong></a>
+                  <span class="badge badge-purple" style="font-size:0.7rem; padding: 0.1rem 0.5rem; margin-left:0.5rem;">Public</span>
+                </div>
+                <div class="repo-actions">
+                  <button class="branch-selector-button" style="padding:0.25rem 0.5rem; font-size:0.75rem;">
+                    <svg width="14" height="14" viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"></path></svg> Star
+                  </button>
+                </div>
+              </div>
+
+              <div class="repo-tab-bar">
+                <div class="repo-tab active">
+                  <svg viewBox="0 0 16 16"><path d="M10.561 8.073a.75.75 0 1 1-1.122-.996l3-3.375a.75.75 0 0 1 1.122.996l-3 3.375Zm-5.122-.996a.75.75 0 1 0-1.122.996l3 3.375a.75.75 0 0 0 1.122-.996l-3-3.375Z"></path></svg> Code
+                </div>
+                <div class="repo-tab">
+                  <svg viewBox="0 0 16 16"><path d="M8 9.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Z"></path><path d="M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0ZM1.5 8a6.5 6.5 0 1 0 13 0 6.5 6.5 0 0 0-13 0Z"></path></svg> Issues <span style="background-color:var(--bg-tertiary); padding:1px 6px; border-radius:10px; font-size:0.75rem;">12</span>
+                </div>
+                <div class="repo-tab">
+                  <svg viewBox="0 0 16 16"><path d="M5 3.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm0 2.122a2.25 2.25 0 1 0-1.5 0v5.256a2.251 2.251 0 1 0 1.5 0V5.372Zm-1.5 7.128a.75.75 0 1 1 1.5 0 .75.75 0 0 1-1.5 0Zm9-9a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm0 2.122a2.25 2.25 0 1 0-1.5 0V8.75a.75.75 0 0 0 .75.75h1.75a2.25 2.25 0 0 1 2.25 2.25v.75a.75.75 0 0 0 1.5 0v-.75a3.75 3.75 0 0 0-3.75-3.75H12.5V5.372Zm0 7.128a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z"></path></svg> Pull requests <span style="background-color:var(--bg-tertiary); padding:1px 6px; border-radius:10px; font-size:0.75rem;">3</span>
+                </div>
+                <div class="repo-tab">
+                  <svg viewBox="0 0 16 16"><path d="M1 2.75C1 1.784 1.784 1 2.75 1h10.5c.966 0 1.75.784 1.75 1.75v10.5A1.75 1.75 0 0 1 13.25 15H2.75A1.75 1.75 0 0 1 1 13.25Zm1.75-.25a.25.25 0 0 0-.25.25v10.5c0 .138.112.25.25.25h10.5a.25.25 0 0 0 .25-.25V2.75a.25.25 0 0 0-.25-.25Z"></path></svg> Wiki
+                </div>
+              </div>
+            </div>
+
+            <div class="repo-ui-body">
+              <div class="repo-action-row">
+                <button class="branch-selector-button">
+                  <svg viewBox="0 0 16 16"><path d="M11.75 2.5a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm1.5 0a2.25 2.25 0 1 0-3.102 2.102c.007.247.012.433.012.523v1.25H6.28a2.253 2.253 0 0 0-1.892 1.02L2.73 9.77a.75.75 0 1 0 1.256.818l1.658-2.398A.75.75 0 0 1 6.28 7.75h3.882v1.648a2.25 2.25 0 1 0 1.5 0V5.125A2.25 2.25 0 0 0 13.25 2.5Zm-1.5 8a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0ZM3.5 12a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Z"></path></svg>
+                  main
+                </button>
+                <button class="m-btn m-btn-green" style="padding: 0.4rem 1rem; font-size:0.85rem; font-weight:600;">
+                  Code ▾
+                </button>
+              </div>
+
+              <div class="repo-files-container">
+                <div class="repo-files-header">
+                  <span>octocat made an update yesterday</span>
+                  <span>Latest commit <code>a8d9f10</code></span>
+                </div>
+                
+                <div class="repo-file-row">
+                  <div class="file-name-cell">
+                    <svg viewBox="0 0 16 16"><path d="M2 1.75C2 .784 2.784 0 3.75 0h8.5C13.216 0 14 .784 14 1.75v12.5A1.75 1.75 0 0 1 12.25 16H3.75A1.75 1.75 0 0 1 2 14.25Zm1.75-.25a.25.25 0 0 0-.25.25v12.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25V1.75a.25.25 0 0 0-.25-.25Z"></path></svg>
+                    <span>.gitignore</span>
+                  </div>
+                  <div class="file-commit-cell">ignore node modules</div>
+                  <div class="file-age-cell">2 months ago</div>
+                </div>
+
+                <div class="repo-file-row">
+                  <div class="file-name-cell">
+                    <svg viewBox="0 0 16 16"><path d="M2 1.75C2 .784 2.784 0 3.75 0h8.5C13.216 0 14 .784 14 1.75v12.5A1.75 1.75 0 0 1 12.25 16H3.75A1.75 1.75 0 0 1 2 14.25Zm1.75-.25a.25.25 0 0 0-.25.25v12.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25V1.75a.25.25 0 0 0-.25-.25Z"></path></svg>
+                    <span>README.md</span>
+                  </div>
+                  <div class="file-commit-cell">Update README explaining project details</div>
+                  <div class="file-age-cell">yesterday</div>
+                </div>
+              </div>
+
+              <div class="readme-container">
+                <div class="readme-header">
+                  <svg viewBox="0 0 16 16"><path d="M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0ZM1.5 8a6.5 6.5 0 1 0 13 0 6.5 6.5 0 0 0-13 0Z"></path><path d="M8 4a.75.75 0 0 1 .75.75v3.5a.75.75 0 0 1-1.5 0v-3.5A.75.75 0 0 1 8 4zm0 6a.75.75 0 1 1 0 1.5.75.75 0 0 1 0-1.5z"></path></svg>
+                  README.md
+                </div>
+                <div class="readme-content">
+                  <h1>Sponsor Repo</h1>
+                  <p>Welcome to this public playground. This repository hosts public resources and acts as a code template repository for our class exercises.</p>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Explanation Box -->
+          <div class="explorer-info-card" id="explorer-info-card">
+            <svg viewBox="0 0 16 16"><path d="M8 1.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8z"></path><path d="M8 4a.75.75 0 0 1 .75.75v3.5a.75.75 0 0 1-1.5 0v-3.5A.75.75 0 0 1 8 4zm0 6a.75.75 0 1 1 0 1.5.75.75 0 0 1 0-1.5z"></path></svg>
+            <div>
+              <div class="explorer-info-title" id="explorer-title">Hover or tap a hotspot!</div>
+              <div class="explorer-info-text" id="explorer-text">Click the pulsing circles on the interface above to read about what that specific button or panel does.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- KNOWLEDGE CHECK (QUIZ) -->
+      <section id="quiz" style="position:relative;">
+        <h2 class="section-title">
+          <svg width="32" height="32" viewBox="0 0 16 16" fill="currentColor"><path d="m6.25 11 3.25-3.25L11 9.25 7.75 12.5l-1.5-1.5Z"></path><path d="M8 1.75a6.25 6.25 0 1 1 0 12.5 6.25 6.25 0 0 1 0-12.5ZM1.25 8a6.75 6.75 0 1 0 13.5 0 6.75 6.75 0 0 0-13.5 0Z"></path></svg>
+          Check Your Knowledge
+        </h2>
+        <p class="section-desc">
+          Test what you've learned. Answer these four quick questions to evaluate your understanding of GitHub concepts.
+        </p>
+
+        <div class="quiz-container">
+          <!-- Score screen (hidden by default) -->
+          <div class="quiz-score-screen" id="quiz-score-screen">
+            <h3>Mission Accomplished!</h3>
+            <p>You completed the knowledge check. Here is your rank:</p>
+            <div class="quiz-badge" id="quiz-rank-badge">GitHub Explorer</div>
+            <div class="quiz-score-num" id="quiz-score-final">4 / 4</div>
+            <button class="m-btn m-btn-green" style="margin: 0 auto; display:inline-flex;" onclick="restartQuiz()">Try Again</button>
+          </div>
+
+          <!-- Active Question Board -->
+          <div id="quiz-question-board">
+            <div class="quiz-progress">
+              <span id="quiz-progress-text">Question 1 of 4</span>
+              <div class="progress-bar-bg">
+                <div class="progress-bar-fill" id="quiz-progress-bar"></div>
+              </div>
+            </div>
+            
+            <h3 class="quiz-question" id="question-text">Loading question...</h3>
+            
+            <div class="quiz-options" id="options-container">
+              <!-- JS will inject options here -->
+            </div>
+
+            <div class="quiz-feedback" id="quiz-feedback-box">
+              <p id="quiz-feedback-text">Feedback text goes here.</p>
+            </div>
+
+            <button class="quiz-btn" id="quiz-next-btn" onclick="nextQuestion()">
+              Next Question
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M8.22 2.97a.75.75 0 0 1 1.06 0l4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.75.75 0 0 1-1.06-1.06L11.94 9H2.75a.75.75 0 0 1 0-1.5h9.19L8.22 4.03a.75.75 0 0 1 0-1.06Z"></path></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- FOOTER -->
+      <footer style="margin-top:4rem; padding-top:2rem; border-top:1px solid var(--border-color); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1.5rem;">
+        <div style="color:var(--text-secondary); font-size:0.9rem;">
+          Created for the <strong>AI Practical Applications</strong> course.
+        </div>
+        <div style="display:flex; gap:1.5rem; font-size:0.9rem;">
+          <a href="https://docs.github.com/en" target="_blank" rel="noopener noreferrer" style="color:var(--accent-color); text-decoration:none; font-weight:600;">GitHub Docs ↗</a>
+          <a href="https://skills.github.com/" target="_blank" rel="noopener noreferrer" style="color:var(--accent-color); text-decoration:none; font-weight:600;">GitHub Skills ↗</a>
+        </div>
+      </footer>
+
+    </main>
+  </div>
+
+  <!-- --------------------------------------------------
+       JAVASCRIPT INTERACTIONS
+       -------------------------------------------------- */ -->
+  <script>
+    // Theme Switcher Logic
+    const htmlEl = document.documentElement;
+    const themeBtn = document.getElementById('theme-toggle-btn');
+    const themeText = document.getElementById('theme-text');
+    const themeIcon = document.getElementById('theme-icon');
+
+    themeBtn.addEventListener('click', () => {
+      const currentTheme = htmlEl.getAttribute('data-theme');
+      const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+      
+      htmlEl.setAttribute('data-theme', newTheme);
+      
+      if (newTheme === 'light') {
+        themeText.textContent = 'Dark Mode';
+        themeIcon.innerHTML = `<path d="M9.598 1.591a.75.75 0 0 1 .785-.175 7 7 0 1 1-8.967 8.97.75.75 0 0 1 .961-.96 5.5 5.5 0 0 0 7.046-7.05.75.75 0 0 1 .175-.786Z"></path>`;
+      } else {
+        themeText.textContent = 'Light Mode';
+        themeIcon.innerHTML = `<path d="M8 12a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm0-1.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Zm0-9.25a.75.75 0 0 1 .75.75v1.25a.75.75 0 0 1-1.5 0V2a.75.75 0 0 1 .75-.75Zm0 10.5a.75.75 0 0 1 .75.75v1.25a.75.75 0 0 1-1.5 0v-1.25a.75.75 0 0 1 .75-.75ZM3.22 3.22a.75.75 0 0 1 1.06 0l.88.88a.75.75 0 0 1-1.06 1.06l-.88-.88a.75.75 0 0 1 0-1.06Zm8.84 8.84a.75.75 0 0 1 1.06 0l.88.88a.75.75 0 0 1-1.06 1.06l-.88-.88a.75.75 0 0 1 0-1.06ZM2 8a.75.75 0 0 1 .75-.75h1.25a.75.75 0 0 1 0 1.5H2.75A.75.75 0 0 1 2 8Zm10.5 0a.75.75 0 0 1 .75-.75h1.25a.75.75 0 0 1 0 1.5h-1.25a.75.75 0 0 1-.75-.75ZM4.1 11.9a.75.75 0 0 1 0 1.06l-.88.88a.75.75 0 1 1-1.06-1.06l.88-.88a.75.75 0 0 1 1.06 0Zm8.84-8.84a.75.75 0 0 1 0 1.06l-.88.88a.75.75 0 1 1-1.06-1.06l.88-.88a.75.75 0 0 1 1.06 0Z"></path>`;
+      }
+    });
+
+    // Sidebar Navigation Scrollspy
+    const navItems = document.querySelectorAll('.nav-item');
+    const sections = document.querySelectorAll('section');
+
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop;
+        const sectionHeight = section.clientHeight;
+        // Check if viewport is past section top minus offset
+        if (window.scrollY >= (sectionTop - 250)) {
+          current = section.getAttribute('id');
+        }
+      });
+
+      navItems.forEach(item => {
+        item.classList.remove('active');
+        const link = item.querySelector('a').getAttribute('href').replace('#', '');
+        // Map page layout elements to sidebar IDs
+        if (link === 'welcome' && current === 'welcome') item.classList.add('active');
+        else if (link === 'concepts' && current === 'concepts') item.classList.add('active');
+        else if (link === 'glossary' && current === 'glossary') item.classList.add('active');
+        else if (link === 'tutorial' && current === 'tutorial') item.classList.add('active');
+        else if (link === 'explorer' && current === 'explorer') item.classList.add('active');
+        else if (link === 'quiz' && current === 'quiz') item.classList.add('active');
+      });
+    });
+
+    // --------------------------------------------------
+    // STEPPER LOGIC
+    // --------------------------------------------------
+    let currentStep = 1;
+    const totalSteps = 6;
+
+    function showStep(stepNum) {
+      if (stepNum < 1 || stepNum > totalSteps) return;
+      currentStep = stepNum;
+
+      // Update Header Buttons
+      document.querySelectorAll('.step-btn').forEach(btn => btn.classList.remove('active'));
+      document.getElementById(`tab-step-${stepNum}`).classList.add('active');
+
+      // Update Body Sections
+      document.querySelectorAll('.step-content').forEach(content => content.classList.remove('active'));
+      document.getElementById(`step-content-${stepNum}`).classList.add('active');
+
+      // Update Stepper Footer Nav Buttons visibility
+      document.getElementById('stepper-prev-btn').disabled = stepNum === 1;
+      document.getElementById('stepper-next-btn').disabled = stepNum === totalSteps;
+    }
+
+    function nextStep() {
+      showStep(currentStep + 1);
+    }
+
+    function prevStep() {
+      showStep(currentStep - 1);
+    }
+
+    function completeStepper() {
+      alert("🎉 Mission accomplished! You successfully created a repo, created a branch, committed edits, opened a PR, and merged your first contribution! Ready to inspect the UI map next?");
+      document.getElementById('nav-explorer').querySelector('a').click();
+    }
+
+    // --------------------------------------------------
+    // UI EXPLORER MAP LOGIC
+    // --------------------------------------------------
+    const explorerData = {
+      'repo-name': {
+        title: 'Repository Owner and Project Name',
+        text: 'This shows the workspace owner (user or group) followed by the project name. The "Public" label indicates that anyone on the internet can view this repository.'
+      },
+      'tab-bar': {
+        title: 'Feature Navigation Tabs',
+        text: 'Includes: "Code" (file list), "Issues" (a forum for bug requests), "Pull Requests" (drafted proposal edits awaiting merge reviews), and additional team boards.'
+      },
+      'branch-selector': {
+        title: 'Branch Dropdown Selector',
+        text: 'Allows you to toggle between parallel copies of code. For example, toggle between the active production copy "main" and your working features branches.'
+      },
+      'code-button': {
+        title: 'Green Code Action Dropdown',
+        text: 'The download launch center. Use this to clone this repository locally to your machine, open it in GitHub Desktop, or simply download it as a ZIP file.'
+      },
+      'file-list': {
+        title: 'File Explorer Directory Tree',
+        text: 'Lists all folders and files inside your project, alongside the commit messages explaining the last edits made to each item.'
+      },
+      'readme': {
+        title: 'README.md Preview Box',
+        text: 'If a repository contains a README.md file, GitHub automatically compiles and renders its contents at the bottom of the code list. This is the main documentation page of your project.'
+      }
+    };
+
+    function showExplorerInfo(key) {
+      const data = explorerData[key];
+      const titleEl = document.getElementById('explorer-title');
+      const textEl = document.getElementById('explorer-text');
+      const cardEl = document.getElementById('explorer-info-card');
+
+      titleEl.textContent = data.title;
+      textEl.textContent = data.text;
+      
+      // Flash glowing accent purple border animation
+      cardEl.style.transform = 'scale(1.02)';
+      setTimeout(() => {
+        cardEl.style.transform = 'scale(1)';
+      }, 150);
+    }
+
+    // --------------------------------------------------
+    // INTERACTIVE QUIZ LOGIC
+    // --------------------------------------------------
+    const quizQuestions = [
+      {
+        question: 'What is a GitHub Repository?',
+        options: [
+          'A command in terminal used to install apps.',
+          'A cloud-hosted folder where your project files, timeline history, and branches live.',
+          'A programming language used to code websites.'
+        ],
+        correctIndex: 1,
+        feedback: 'Correct! A repository (or "repo") is the master folder containing all folders, files, and project commit history.'
+      },
+      {
+        question: 'What is a "Commit"?',
+        options: [
+          'A saved checkpoint of your files at a specific point in time, with a summary note explaining the edits.',
+          'A text chat message sent directly to your colleagues.',
+          'The command used to upload your folder to a web server.'
+        ],
+        correctIndex: 0,
+        feedback: 'Perfect! Think of a commit as a checkpoints save. It captures the exact changes and tags them with a descriptive note.'
+      },
+      {
+        question: 'Why do we create a new "Branch"?',
+        options: [
+          'To work on code changes safely in a parallel playground without breaking the working main version.',
+          'To delete files permanently from our repository.',
+          'To download our files faster.'
+        ],
+        correctIndex: 0,
+        feedback: 'Yes! Branches represent parallel worlds. You can write experimental code here, knowing the live main branch remains completely safe.'
+      },
+      {
+        question: 'What is the primary purpose of a "Pull Request"?',
+        options: [
+          'To download the project folder as a ZIP file.',
+          'To request that your branch\'s edits be reviewed and merged into the main branch.',
+          'To force someone to download your files.'
+        ],
+        correctIndex: 1,
+        feedback: 'Spot on! A Pull Request (PR) is the bridge. It proposes your completed branch changes, initiating reviews before merging them into main.'
+      }
+    ];
+
+    let currentQuestionIndex = 0;
+    let quizScore = 0;
+    let optionSelected = false;
+
+    const questionTextEl = document.getElementById('question-text');
+    const optionsContainer = document.getElementById('options-container');
+    const feedbackBox = document.getElementById('quiz-feedback-box');
+    const feedbackText = document.getElementById('quiz-feedback-text');
+    const nextBtn = document.getElementById('quiz-next-btn');
+    const progressText = document.getElementById('quiz-progress-text');
+    const progressBar = document.getElementById('quiz-progress-bar');
+    const quizBoard = document.getElementById('quiz-question-board');
+    const scoreScreen = document.getElementById('quiz-score-screen');
+    const finalScoreEl = document.getElementById('quiz-score-final');
+    const rankBadgeEl = document.getElementById('quiz-rank-badge');
+
+    function loadQuestion() {
+      const q = quizQuestions[currentQuestionIndex];
+      questionTextEl.textContent = q.question;
+      
+      // Update Progress
+      progressText.textContent = `Question ${currentQuestionIndex + 1} of ${quizQuestions.length}`;
+      progressBar.style.width = `${((currentQuestionIndex + 1) / quizQuestions.length) * 100}%`;
+
+      // Clear Options
+      optionsContainer.innerHTML = '';
+      feedbackBox.className = 'quiz-feedback';
+      nextBtn.style.display = 'none';
+      optionSelected = false;
+
+      // Render Options
+      q.options.forEach((optionText, index) => {
+        const btn = document.createElement('button');
+        btn.className = 'quiz-option';
+        btn.textContent = optionText;
+        
+        // Custom SVG icons inside options
+        const iconContainer = document.createElement('div');
+        iconContainer.style.width = '18px';
+        iconContainer.style.height = '18px';
+        iconContainer.style.flexShrink = '0';
+        btn.appendChild(iconContainer);
+
+        btn.onclick = (e) => selectOption(index, btn, e);
+        optionsContainer.appendChild(btn);
+      });
+    }
+
+    function selectOption(index, btnEl, event) {
+      if (optionSelected) return;
+      optionSelected = true;
+
+      const q = quizQuestions[currentQuestionIndex];
+      const allOptionButtons = optionsContainer.querySelectorAll('.quiz-option');
+
+      // Disable all options
+      allOptionButtons.forEach(btn => btn.classList.add('disabled'));
+
+      // Check answer
+      if (index === q.correctIndex) {
+        btnEl.classList.add('correct');
+        btnEl.lastChild.innerHTML = `<svg width="18" height="18" fill="var(--success-color)" viewBox="0 0 16 16"><path d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.75.75 0 0 1 1.06-1.06L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z"></path></svg>`;
+        feedbackBox.classList.add('quiz-feedback-correct', 'show');
+        feedbackText.innerHTML = `<strong>Correct!</strong> ${q.feedback}`;
+        quizScore++;
+        triggerConfetti(event.clientX, event.clientY);
+      } else {
+        btnEl.classList.add('incorrect');
+        btnEl.lastChild.innerHTML = `<svg width="18" height="18" fill="var(--danger-color)" viewBox="0 0 16 16"><path d="M3.72 3.72a.75.75 0 0 1 1.06 0L8 6.94l3.22-3.22a.75.75 0 1 1 1.06 1.06L9.06 8l3.22 3.22a.75.75 0 1 1-1.06 1.06L8 9.06l-3.22 3.22a.75.75 0 0 1-1.06-1.06L6.94 8 3.72 4.78a.75.75 0 0 1 0-1.06Z"></path></svg>`;
+        feedbackBox.classList.add('quiz-feedback-incorrect', 'show');
+        feedbackText.innerHTML = `<strong>Oops, not quite!</strong> ${q.feedback}`;
+
+        // Highlight correct option
+        allOptionButtons[q.correctIndex].classList.add('correct');
+        allOptionButtons[q.correctIndex].lastChild.innerHTML = `<svg width="18" height="18" fill="var(--success-color)" viewBox="0 0 16 16"><path d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.75.75 0 0 1 1.06-1.06L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z"></path></svg>`;
+      }
+
+      nextBtn.style.display = 'inline-flex';
+    }
+
+    // Floating particle effect upon selecting correct answers
+    function triggerConfetti(x, y) {
+      const colors = ['#58a6ff', '#bc8cff', '#238636', '#f78166'];
+      for (let i = 0; i < 24; i++) {
+        const particle = document.createElement('div');
+        particle.className = 'success-particle';
+        
+        // Random trajectory angle and distance
+        const angle = Math.random() * Math.PI * 2;
+        const distance = 40 + Math.random() * 80;
+        const dx = Math.cos(angle) * distance;
+        const dy = Math.sin(angle) * distance;
+        
+        particle.style.left = `${x}px`;
+        particle.style.top = `${y}px`;
+        particle.style.setProperty('--dx', `${dx}px`);
+        particle.style.setProperty('--dy', `${dy}px`);
+        particle.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        
+        document.body.appendChild(particle);
+        
+        // Clean up particles
+        setTimeout(() => {
+          particle.remove();
+        }, 600);
+      }
+    }
+
+    function nextQuestion() {
+      currentQuestionIndex++;
+      if (currentQuestionIndex < quizQuestions.length) {
+        loadQuestion();
+      } else {
+        showScoreScreen();
+      }
+    }
+
+    function showScoreScreen() {
+      quizBoard.style.display = 'none';
+      scoreScreen.style.display = 'block';
+      finalScoreEl.textContent = `${quizScore} / ${quizQuestions.length}`;
+
+      // Rank Badge
+      if (quizScore === 4) {
+        rankBadgeEl.className = 'quiz-badge quiz-badge-gold';
+        rankBadgeEl.textContent = 'GitHub Explorer 🏆';
+      } else if (quizScore >= 2) {
+        rankBadgeEl.className = 'quiz-badge quiz-badge-silver';
+        rankBadgeEl.textContent = 'GitHub Novice 🥈';
+      } else {
+        rankBadgeEl.className = 'quiz-badge quiz-badge-bronze';
+        rankBadgeEl.textContent = 'Code Reader 🥉';
+      }
+    }
+
+    function restartQuiz() {
+      currentQuestionIndex = 0;
+      quizScore = 0;
+      quizBoard.style.display = 'block';
+      scoreScreen.style.display = 'none';
+      loadQuestion();
+    }
+
+    // Initialize Stepper buttons state & load first question on boot
+    showStep(1);
+    loadQuestion();
+  </script>
+</body>
+</html>
